@@ -127,11 +127,29 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
 .track::-webkit-scrollbar{display:none}
 .work{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0}
 .work img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.work a{display:block;color:inherit;text-decoration:none}
-.work a img{transition:border-color .18s ease}
-.work a:hover img{border-color:var(--ink)}
-.work a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
-.work a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.work{position:relative}
+.open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:12px}
+.open::after{content:"";position:absolute;inset:0;border-radius:12px}
+.open img{transition:border-color .18s ease}
+.work:hover .open img{border-color:var(--ink)}
+.open:focus-visible{outline:none}
+.open:focus-visible::after{outline:2px solid var(--ink);outline-offset:-2px}
+.work:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ---------- project window ---------- */
+.viewer{width:min(1120px,calc(100vw - 48px));max-width:none;height:min(860px,calc(100vh - 48px));height:min(860px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 30px 90px rgba(20,22,26,.4)}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:rgba(20,22,26,.72)}
+.viewer-bar{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--line);flex:none}
+.viewer-bar h3{margin:0;font-size:16px;font-weight:600;flex:1;min-width:0}
+.viewer-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.viewer-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.viewer-close:hover,.viewer-close:focus-visible{background:var(--accent);border-color:var(--accent)}
+.viewer-close svg{width:18px;height:18px}
+.viewer-pages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:14px;outline:none}
+.viewer-pages img{display:block;width:100%;height:auto;flex:none;aspect-ratio:16/9;background:var(--card);border-radius:8px;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+body.viewing{overflow:hidden}
+@media (max-width:640px){.viewer{width:100vw;height:100vh;height:100dvh;border-radius:0}.viewer-pages{padding:10px;gap:10px}}
 .work figcaption{display:flex;flex-direction:column;gap:3px;margin-top:12px;font-size:14px}
 .work figcaption b{font-weight:600}
 .work figcaption span{color:var(--muted)}
@@ -280,7 +298,8 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
   <!-- SELECTED WORK
        Each project is one <figure> below. To add one: copy a <figure> block,
        put the image in the "work" folder (4:3, about 1440x1080) and change the
-       file name, the link (a PDF in the "pdf" folder) and the two caption lines. -->
+       file name and caption. Its pages go in work/pages/NAME as 01.webp, 02.webp...
+       (16:9); set data-project to NAME and data-pages to how many there are. -->
   <section class="section" id="work">
     <div class="wrap">
       <div class="section-head">
@@ -300,46 +319,32 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
 
       <div class="track" id="track">
         <figure class="work">
-          <a href="https://www.behance.net/gallery/134198755/Benha-National-University-Logo-Brand-Identity-EGY" target="_blank" rel="noopener">
-          <img src="work/6-benha-national-university.jpg" width="1440" height="1080" alt="Benha National University logo embroidered on blue fabric" loading="lazy">
+          <button class="open" type="button" data-project="benha" data-pages="3" data-title="Benha National University" aria-label="View Benha National University project"><img src="work/6-benha-national-university.jpg" width="1440" height="1080" alt="Benha National University logo embroidered on blue fabric" loading="lazy"></button>
           <figcaption><b>Benha National University</b><span>Logo &amp; identity · 1st place, competition</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/rudiq.pdf" target="_blank" rel="noopener">
-          <img src="work/7-rudiq-sign.jpg" width="1440" height="810" alt="Building sign with the Rudiq marketing agency logo" loading="lazy">
+          <button class="open" type="button" data-project="rudiq" data-pages="15" data-title="Rudiq" aria-label="View Rudiq project"><img src="work/7-rudiq-sign.jpg" width="1440" height="810" alt="Building sign with the Rudiq marketing agency logo" loading="lazy"></button>
           <figcaption><b>Rudiq</b><span>Marketing agency · Brand identity</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/7days.pdf" target="_blank" rel="noopener">
-          <img src="work/8-7days-book.jpg" width="1440" height="810" alt="Orange book cover with the 7Days Agency Arabic wordmark" loading="lazy">
+          <button class="open" type="button" data-project="7days" data-pages="33" data-title="7Days Agency" aria-label="View 7Days Agency project"><img src="work/8-7days-book.jpg" width="1440" height="810" alt="Orange book cover with the 7Days Agency Arabic wordmark" loading="lazy"></button>
           <figcaption><b>7Days Agency</b><span>Marketing agency · Brand identity</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/davmedia.pdf" target="_blank" rel="noopener">
-          <img src="work/9-davmedia.jpg" width="1440" height="810" alt="DavMedia app icon on a phone home screen" loading="lazy">
+          <button class="open" type="button" data-project="davmedia" data-pages="22" data-title="DavMedia" aria-label="View DavMedia project"><img src="work/9-davmedia.jpg" width="1440" height="810" alt="DavMedia app icon on a phone home screen" loading="lazy"></button>
           <figcaption><b>DavMedia</b><span>Media agency · Brand identity</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/zenteix.pdf" target="_blank" rel="noopener">
-          <img src="work/10-zenteix.jpg" width="1440" height="810" alt="Event backdrop with the Zenteix brand identity" loading="lazy">
+          <button class="open" type="button" data-project="zenteix" data-pages="10" data-title="Zenteix" aria-label="View Zenteix project"><img src="work/10-zenteix.jpg" width="1440" height="810" alt="Event backdrop with the Zenteix brand identity" loading="lazy"></button>
           <figcaption><b>Zenteix</b><span>Logo &amp; brand identity</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/kudovo.pdf" target="_blank" rel="noopener">
-          <img src="work/11-kudovo.jpg" width="1440" height="810" alt="Cap with the Kudovo brand pattern" loading="lazy">
+          <button class="open" type="button" data-project="kudovo" data-pages="7" data-title="Kudovo" aria-label="View Kudovo project"><img src="work/11-kudovo.jpg" width="1440" height="810" alt="Cap with the Kudovo brand pattern" loading="lazy"></button>
           <figcaption><b>Kudovo</b><span>Arabic logo &amp; brand identity</span></figcaption>
-          </a>
         </figure>
         <figure class="work">
-          <a href="pdf/ogs.pdf" target="_blank" rel="noopener">
-          <img src="work/12-ogs.jpg" width="1440" height="810" alt="Holographic coffee cups with the OG's logo" loading="lazy">
+          <button class="open" type="button" data-project="ogs" data-pages="11" data-title="OG's" aria-label="View OG's project"><img src="work/12-ogs.jpg" width="1440" height="810" alt="Holographic coffee cups with the OG's logo" loading="lazy"></button>
           <figcaption><b>OG's</b><span>Café · Logo &amp; visual identity</span></figcaption>
-          </a>
         </figure>
       </div>
       <p class="more">More projects in the <a href="portfolio.pdf" download="Mohammed Almnyawe - Portfolio.pdf">full portfolio</a>.</p>
@@ -559,5 +564,62 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
 })();
 </script>
 
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <h3 id="viewer-title"></h3>
+    <span class="viewer-count" id="viewer-count"></span>
+    <button class="viewer-close" type="button" id="viewer-close" aria-label="Close project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="viewer-pages" id="viewer-pages" tabindex="0"></div>
+</dialog>
+<script>
+(function () {
+  var box = document.getElementById('viewer');
+  var pages = document.getElementById('viewer-pages');
+  var title = document.getElementById('viewer-title');
+  var count = document.getElementById('viewer-count');
+  var total = 0, pushed = false;
+  if (!box || !box.showModal) return;
+  function tick() {
+    var first = pages.firstElementChild;
+    if (!first) return;
+    var n = Math.floor((pages.scrollTop + pages.clientHeight / 2) / (first.offsetHeight + 10)) + 1;
+    if (pages.scrollTop + pages.clientHeight >= pages.scrollHeight - 4) n = total;
+    if (pages.scrollTop < 4) n = 1;
+    count.textContent = Math.min(Math.max(n, 1), total) + ' / ' + total;
+  }
+  function open(btn) {
+    total = +btn.dataset.pages;
+    title.textContent = btn.dataset.title;
+    pages.textContent = '';
+    for (var i = 1; i <= total; i++) {
+      var im = new Image(1600, 900);
+      im.loading = i < 3 ? 'eager' : 'lazy';
+      im.draggable = false;
+      im.alt = btn.dataset.title + ', page ' + i + ' of ' + total;
+      im.src = 'work/pages/' + btn.dataset.project + '/' + (i < 10 ? '0' : '') + i + '.webp';
+      pages.appendChild(im);
+    }
+    document.body.classList.add('viewing');
+    box.showModal();
+    pages.scrollTop = 0;
+    pages.focus({ preventScroll: true });
+    history.pushState({ viewer: true }, '');
+    pushed = true;
+    tick();
+  }
+  document.querySelectorAll('.open').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  document.getElementById('viewer-close').addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  box.addEventListener('close', function () {
+    document.body.classList.remove('viewing');
+    pages.textContent = '';
+    if (pushed) { pushed = false; history.back(); }
+  });
+  window.addEventListener('popstate', function () { if (box.open) { pushed = false; box.close(); } });
+  pages.addEventListener('scroll', tick, { passive: true });
+  pages.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+})();
+</script>
 </body>
 </html>
