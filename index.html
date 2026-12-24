@@ -127,6 +127,11 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
 .track::-webkit-scrollbar{display:none}
 .work{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0}
 .work img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.work a{display:block;color:inherit;text-decoration:none}
+.work a img{transition:border-color .18s ease}
+.work a:hover img{border-color:var(--ink)}
+.work a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.work a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .work figcaption{display:flex;flex-direction:column;gap:3px;margin-top:12px;font-size:14px}
 .work figcaption b{font-weight:600}
 .work figcaption span{color:var(--muted)}
@@ -275,7 +280,7 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
   <!-- SELECTED WORK
        Each project is one <figure> below. To add one: copy a <figure> block,
        put the image in the "work" folder (4:3, about 1440x1080) and change the
-       file name and the two lines of the caption. -->
+       file name, the link (a PDF in the "pdf" folder) and the two caption lines. -->
   <section class="section" id="work">
     <div class="wrap">
       <div class="section-head">
@@ -295,52 +300,46 @@ h2{margin:10px 0 0;font-size:clamp(28px,3.1vw,40px);line-height:1.1;letter-spaci
 
       <div class="track" id="track">
         <figure class="work">
-          <img src="work/1-squash-world-championship.jpg" width="1440" height="1080" alt="Women's World Squash Championship 2022 billboard" loading="lazy">
-          <figcaption><b>Women's World Squash Championship 2022</b><span>Visual lead · Campaign</span></figcaption>
-        </figure>
-        <figure class="work">
-          <img src="work/2-kol-el-kora.jpg" width="1440" height="1080" alt="Football social media posts for KolElkoora" loading="lazy">
-          <figcaption><b>KolElkoora</b><span>Football · Social media</span></figcaption>
-        </figure>
-        <figure class="work">
+          <a href="https://www.behance.net/gallery/134198755/Benha-National-University-Logo-Brand-Identity-EGY" target="_blank" rel="noopener">
           <img src="work/6-benha-national-university.jpg" width="1440" height="1080" alt="Benha National University logo embroidered on blue fabric" loading="lazy">
           <figcaption><b>Benha National University</b><span>Logo &amp; identity · 1st place, competition</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/rudiq.pdf" target="_blank" rel="noopener">
           <img src="work/7-rudiq.jpg" width="1440" height="1080" alt="Desk calendar with the Rudiq marketing agency brand identity" loading="lazy">
           <figcaption><b>Rudiq</b><span>Marketing agency · Brand identity</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/7days.pdf" target="_blank" rel="noopener">
           <img src="work/8-7days.jpg" width="1440" height="1080" alt="Billboard with the 7Days Agency brand identity and Arabic wordmark" loading="lazy">
           <figcaption><b>7Days Agency</b><span>Marketing agency · Brand identity</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/davmedia.pdf" target="_blank" rel="noopener">
           <img src="work/9-davmedia.jpg" width="1440" height="810" alt="DavMedia app icon on a phone home screen" loading="lazy">
           <figcaption><b>DavMedia</b><span>Media agency · Brand identity</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/zenteix.pdf" target="_blank" rel="noopener">
           <img src="work/10-zenteix.jpg" width="1440" height="810" alt="Event backdrop with the Zenteix brand identity" loading="lazy">
           <figcaption><b>Zenteix</b><span>Logo &amp; brand identity</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/kudovo.pdf" target="_blank" rel="noopener">
           <img src="work/11-kudovo.jpg" width="1440" height="810" alt="Cap with the Kudovo brand pattern" loading="lazy">
           <figcaption><b>Kudovo</b><span>Arabic logo &amp; brand identity</span></figcaption>
+          </a>
         </figure>
         <figure class="work">
+          <a href="pdf/ogs.pdf" target="_blank" rel="noopener">
           <img src="work/12-ogs.jpg" width="1440" height="810" alt="Holographic coffee cups with the OG's logo" loading="lazy">
           <figcaption><b>OG's</b><span>Café · Logo &amp; visual identity</span></figcaption>
-        </figure>
-        <figure class="work">
-          <img src="work/3-kaart.jpg" width="1440" height="1080" alt="Arabic social media ads for the Kaart delivery app" loading="lazy">
-          <figcaption><b>Kaart</b><span>App · Arabic social ads</span></figcaption>
-        </figure>
-        <figure class="work">
-          <img src="work/4-line-automotive.jpg" width="1440" height="1080" alt="Social posts and signage for Line Automotive" loading="lazy">
-          <figcaption><b>Line Automotive</b><span>Automotive · Social &amp; signage</span></figcaption>
-        </figure>
-        <figure class="work">
-          <img src="work/5-menu.jpg" width="1440" height="1080" alt="Restaurant menu design" loading="lazy">
-          <figcaption><b>Restaurant menu</b><span>Food · Print</span></figcaption>
+          </a>
         </figure>
       </div>
       <p class="more">More projects in the <a href="portfolio.pdf" download="Mohammed Almnyawe - Portfolio.pdf">full portfolio</a>.</p>
